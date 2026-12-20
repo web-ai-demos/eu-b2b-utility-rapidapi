@@ -1,0 +1,64 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "EU Compliance, AI Search (GEO) & e-Factura Utility API",
+    "version": "1.0.0",
+    "description": "Production B2B API for EU EAA Accessibility & GDPR compliance auditing, 2026 AI Search Visibility (llms.txt/GPTBot/Schema) scoring, and Romanian ANAF UBL 2.1 e-Factura XML parsing."
+  },
+  "paths": {
+    "/v1/efactura/parse": {
+      "post": {
+        "summary": "Parse Romanian ANAF e-Factura UBL 2.1 XML to JSON",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": { "xml": { "type": "string" } },
+                "required": ["xml"]
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "Normalized accounting JSON invoice" } }
+      }
+    },
+    "/v1/audit/eu-compliance": {
+      "post": {
+        "summary": "Audit European Website for EAA Accessibility, GDPR Cookies & Impressum",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": { "url": { "type": "string" } },
+                "required": ["url"]
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "Compliance risk score, gaps & B2B emails" } }
+      }
+    },
+    "/v1/audit/ai-visibility": {
+      "post": {
+        "summary": "Audit Website AI Search Visibility (GEO, robots.txt AI bots & auto llms.txt)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": { "url": { "type": "string" } },
+                "required": ["url"]
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "AI Visibility score, blocked bots, Schema types & generated llms.txt" } }
+      }
+    }
+  }
+}
