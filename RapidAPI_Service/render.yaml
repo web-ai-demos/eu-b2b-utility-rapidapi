@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: eu-b2b-utility-rapidapi
+    runtime: docker
+    dockerfilePath: ./RapidAPI_Service/Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: RAPIDAPI_PROXY_SECRET
+        sync: false
