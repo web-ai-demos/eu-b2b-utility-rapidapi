@@ -21,6 +21,19 @@ from urllib.parse import urlparse
 
 import requests
 
+try:
+    from pydantic import BaseModel
+
+    class EFacturaReq(BaseModel):
+        xml: str
+
+    class UrlAuditReq(BaseModel):
+        url: str
+        html: Optional[str] = None
+except ImportError:
+    EFacturaReq = Any  # type: ignore[misc,assignment]
+    UrlAuditReq = Any  # type: ignore[misc,assignment]
+
 ROOT_DIR = Path(__file__).resolve().parent.parent
 
 
@@ -102,20 +115,12 @@ def handle_ai_visibility_audit(
 
 def create_fastapi_app():
     from fastapi import FastAPI, Header, HTTPException
-    from pydantic import BaseModel
 
     app = FastAPI(
         title="EU Compliance, AI Search (GEO) & e-Factura Utility API",
         version="1.0.0",
         description="Deterministic B2B API for EU Accessibility (EAA)/GDPR auditing, ChatGPT/Perplexity llms.txt GEO scoring, and Romanian ANAF UBL 2.1 e-Factura XML parsing.",
     )
-
-    class EFacturaReq(BaseModel):
-        xml: str
-
-    class UrlAuditReq(BaseModel):
-        url: str
-        html: Optional[str] = None
 
     def _guard(x_rapidapi_proxy_secret: Optional[str]) -> None:
         if not verify_rapidapi_secret(x_rapidapi_proxy_secret):
